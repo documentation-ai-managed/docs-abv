@@ -1,0 +1,123 @@
+---
+title: Core Features of Abv Mail
+description: Explore the essential tools in Abv Mail for managing emails, contacts, and storage securely.
+---
+
+## Overview
+
+Abv Mail provides secure email management with 15 GB of storage, contact organization, and mobile access. You organize your inbox efficiently, manage contacts seamlessly, and access everything from any device. Key features include folders, filters, an address book, and cross-platform support.
+
+<Columns cols={2}>
+  <Card title="Inbox Tools" icon="inbox" href="#inbox-organization">
+    Create folders and set filters to keep your emails sorted.
+  </Card>
+  <Card title="Contacts" icon="users" href="#contacts">
+    Build and manage your address book effortlessly.
+  </Card>
+  <Card title="Storage" icon="database" href="#storage">
+    Maximize your `15 GB` space with smart usage.
+  </Card>
+  <Card title="Mobile App" icon="smartphone" href="#mobile">
+    Stay connected on the go.
+  </Card>
+</Columns>
+
+## Inbox Organization
+
+You maintain a clutter-free inbox using folders and filters. Folders let you categorize emails by project, sender, or priority. Filters automate sorting based on rules like keywords or dates.
+
+<Steps>
+  <Step title="Create a Folder" icon="folder">
+    Navigate to the sidebar, click `New Folder`, and name it (e.g., "Work Projects").
+
+    ```
+
+    Folder Name: Work Projects
+    Parent: Inbox
+
+    ```
+  </Step>
+  <Step title="Set Up a Filter" icon="filter">
+    Go to `Settings > Filters > Add Filter`. Define conditions like "From: boss@company.com" and actions like "Move to Work Projects".
+  </Step>
+  <Step title="Apply Rules" icon="check-circle">
+    Test the filter on existing emails and enable it for incoming messages.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use filters for high-volume senders to auto-archive newsletters and reduce inbox overload.
+</Callout>
+
+## Contacts Management
+
+Abv Mail's address book stores emails, names, and notes. You add contacts manually or import from CSV files.
+
+<Tabs>
+  <Tab title="Web" icon="globe">
+    Click `Contacts` in the sidebar. Select `Add Contact` and fill in details.
+
+    <Expandable title="Import CSV" default-open="true">
+      Prepare a CSV with columns: `Name`, `Email`, `Phone`.
+
+      ```
+
+      Name,Email,Phone
+      John Doe,john@work.com,+359888123456
+      Jane Smith,jane@personal.com,+359888654321
+
+      ```
+    </Expandable>
+  </Tab>
+  <Tab title="Mobile App" icon="smartphone">
+    Tap the contacts icon, then `+` to add. Sync automatically across devices.
+  </Tab>
+</Tabs>
+
+## Storage Management
+
+Monitor your `15 GB` quota in `Settings > Storage`. Attachments and large emails consume space quickly.
+
+| Usage Type     | Typical Size | Tips                     |
+|----------------|--------------|--------------------------|
+| Text Email     | `<1 MB`     | Minimal impact           |
+| With Attachment| `5-50 MB`   | Download and delete      |
+| Images/GIFs    | `1-10 MB`   | Compress before sending  |
+| Archives       | `>100 MB`   | Use cloud links instead  |
+
+<Callout kind="alert">
+  Regularly empty Trash and Spam to reclaim space. Exceeding `15 GB` pauses new emails.
+</Callout>
+
+## Mobile Access
+
+Access all features via the Abv Mail app on iOS and Android. It mirrors the web version with push notifications.
+
+<Steps>
+  <Step title="Download App" icon="download">
+    Search "Abv Mail" in App Store or Google Play.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Enter your credentials and enable biometrics.
+  </Step>
+  <Step title="Sync Features" icon="sync">
+    Folders, filters, and contacts sync in real-time.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="IMAP,POP3">
+  ```plaintext
+  Server: imap.abv.bg
+  Port: 993
+  SSL: Yes
+  Username: your@email.abv.bg
+  ```
+  ```plaintext
+  Server: pop.abv.bg
+  Port: 995
+  SSL: Yes
+  Username: your@email.abv.bg
+  ```
+</CodeGroup>
+
+These core features ensure you handle emails securely and efficiently. Start with inbox organization for immediate productivity gains.

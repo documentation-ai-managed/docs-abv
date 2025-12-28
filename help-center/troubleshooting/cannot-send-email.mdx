@@ -1,0 +1,30 @@
+---
+title: Cannot Send Email
+description: Quick fix for sending issues in Abv Поща.
+---
+
+## Symptoms
+
+- "Неуспешно изпращане на писмото"
+- Съобщенията остават в папка "Изходящи"
+
+## Causes
+
+- Грешна SMTP конфигурация
+- Проблем с интернет връзката
+
+## Solution
+
+<Steps>
+  <Step title="Проверете интернетa">
+    ````bash
+    Отворете друг сайт или рестартирайте рутера.
+    ````
+  </Step>
+  <Step title="Проверете настройките">
+    SMTP сървър: smtp.abv.bg, порт: 465 (SSL/TLS)
+  </Step>
+  <Step title="Влезте отново">
+    Излезте и влезте отново в Abv Поща.
+  </Step>
+</Steps>

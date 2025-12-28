@@ -1,0 +1,170 @@
+---
+title: Configuring Abv Mail Settings
+description: Customize your Abv Mail experience with security options, notifications, and account preferences.
+---
+
+## Overview
+
+Abv Mail lets you tailor your email experience through intuitive settings. Access them via the gear icon in the web interface at `https://mail.abv.bg` or the mobile app. Key areas include protection against spam, account security, notifications, and app preferences. Configure these to match your needs for better productivity and safety.
+
+<Callout kind="info">
+  Changes apply immediately but sync across devices within minutes.
+</Callout>
+
+## Email Protection and Spam Filters
+
+Protect your inbox from unwanted messages using built-in filters.
+
+### Setup Steps
+
+<Steps>
+  <Step title="Access Filters" icon="shield">
+    Log in to `https://mail.abv.bg/settings/filters`. Select the Spam tab.
+  </Step>
+  <Step title="Create Rule" icon="settings">
+    Click Add Filter. Define criteria like sender or keywords.
+  </Step>
+  <Step title="Apply Actions" icon="check-circle">
+    Choose Block, Archive, or Mark as Spam. Test with sample emails.
+  </Step>
+</Steps>
+
+| Filter Type | Description | Default Action |
+|-------------|-------------|----------------|
+| Sender Block | Blocks specific email addresses | Move to Spam |
+| Keyword Match | Flags messages with words like "win" or "free" | Mark as Spam |
+| Advanced Rules | Custom logic with AND/OR | User-defined |
+
+<Callout kind="tip">
+  Review spam folder daily to avoid false positives.
+</Callout>
+
+## Account Security and Passwords
+
+Secure your account with two-factor authentication (2FA) and strong passwords.
+
+<Tabs>
+  <Tab title="Web" icon="globe">
+    Navigate to `https://mail.abv.bg/settings/security`.
+
+    <Expandable title="Enable 2FA" default-open="true">
+      1. Select Two-Factor Authentication.
+      2. Scan QR code with your authenticator app.
+      3. Enter backup codes for recovery.
+    </Expandable>
+  </Tab>
+  <Tab title="Mobile App" icon="smartphone">
+    Open Abv Mail app > Profile > Security.
+
+    ```json
+    {
+      "2fa_enabled": true,
+      "recovery_codes": ["code1", "code2"]
+    }
+    ```
+  </Tab>
+</Tabs>
+
+Change passwords regularly via the same security panel.
+
+## Notifications and Auto-Replies
+
+Stay informed without overload.
+
+### Notification Preferences
+
+<Columns cols={2}>
+  <Card title="Desktop Alerts" icon="bell" href="#desktop-notifs">
+    Enable pop-ups for new mail.
+  </Card>
+  <Card title="Email Digests" icon="mail" href="#digests">
+    Receive hourly summaries.
+  </Card>
+</Columns>
+
+Set up auto-replies for vacations:
+
+```javascript
+// Example auto-reply rule (via API config)
+const autoReply = {
+  enabled: true,
+  subject: "Out of Office",
+  message: "I'm away until {date}. Contact support@abv.bg.",
+  startDate: "2024-01-15",
+  endDate: "2024-01-20"
+};
+```
+
+## Mobile App Preferences
+
+Customize the Abv Mail app for iOS and Android.
+
+<Tabs>
+  <Tab title="iOS" icon="apple">
+    <Steps>
+      <Step title="Sync Settings">
+        Go to Settings > Mail > Sync Interval: 15 minutes.
+      </Step>
+      <Step title="Push Notifications">
+        Enable for Inbox and VIP contacts.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Android" icon="android">
+    <Steps>
+      <Step title="Battery Optimization">
+        Settings > Battery > Allow background sync.
+      </Step>
+      <Step title="Theme">
+        Switch to dark mode for eye comfort.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+### IMAP Configuration for Third-Party Clients
+
+For apps like Outlook:
+
+<CodeGroup tabs="Outlook,Thunderbird">
+  ```javascript
+  // Outlook IMAP settings
+  {
+    server: "imap.abv.bg",
+    port: 993,
+    encryption: "SSL/TLS",
+    username: "your@abv.bg",
+    password: "YOUR_PASSWORD"
+  }
+  ```
+  ```javascript
+  // Thunderbird IMAP
+  {
+    server: "imap.abv.bg",
+    port: 993,
+    security: "STARTTLS",
+    auth: "OAuth2 or Normal"
+  }
+  ```
+</CodeGroup>
+
+## Troubleshooting Common Issues
+
+- **Filters not working?** Clear browser cache and reload.
+- **Notifications silent?** Check device permissions.
+
+<Expandable title="Advanced Security Audit" default-open="false">
+  Run a full log review at `https://mail.abv.bg/settings/audit`. Export recent activity as CSV.
+</Expandable>
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up your account fast.
+  </Card>
+  <Card title="Security Guide" icon="lock" href="/authentication">
+    Deep dive into auth.
+  </Card>
+  <Card title="Help Center" icon="help-circle" href="/faq">
+    More answers.
+  </Card>
+</Columns>
